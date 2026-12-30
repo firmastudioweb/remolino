@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remolino, peluquería inventada · Web de muestra de Firma Studio</title>
+<meta name="description" content="Concepto no oficial de web para una peluquería: productos que giran al deslizar y agenda de prueba. Negocio y productos inventados.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C1424">
+<!-- La página no puede enviar datos a ningún sitio: conexiones y envío de formularios bloqueados. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="preload" as="image" href="giros/raiz/00.webp?v=2" type="image/webp">
+</head>
+<body>
+<a class="salto" href="#cita">Ir a pedir cita</a>
+
+<header class="cabecera">
+  <p class="aviso">Concepto no oficial · negocio y productos inventados</p>
+  <nav aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#horario">Horario</a>
+    <a href="#productos">Productos</a>
+    <a class="boton boton-oro" href="#cita">Pedir cita</a>
+  </nav>
+</header>
+
+<main>
+  <section class="portada" id="inicio">
+    <div class="letra letra-remolino" role="img" aria-label="Remolino"></div>
+    <div class="envase" id="envase-portada" data-giro="raiz">
+      <img src="giros/raiz/00.webp?v=2" width="720" height="900" alt="Botella verde de champú Raíz, producto inventado">
+      <canvas width="720" height="900" aria-hidden="true"></canvas>
+    </div>
+    <div class="portada-texto">
+      <h1>Peluquería de raíz a&nbsp;puntas</h1>
+      <p>Corte, color y tres productos propios.</p>
+    </div>
+    <div class="portada-accion">
+      <a class="boton boton-noche" href="#cita">Pedir cita</a>
+      <a class="enlace" href="#servicios">Ver servicios</a>
+    </div>
+    <p class="carga" id="carga" hidden>Cargando el giro <span>0</span>&nbsp;%</p>
+  </section>
+
+  <section class="servicios" id="servicios">
+    <div class="servicios-lista">
+      <h2>Servicios</h2>
+      <p class="nota">Precios y duración de ejemplo. Toca uno para llevarlo a la agenda.</p>
+      <ul id="lista-servicios">
+        <li><a href="#cita" data-servicio="corte"><span>Corte</span><span>45 min</span><span>28 €</span></a></li>
+        <li><a href="#cita" data-servicio="corte-peinado"><span>Corte y peinado</span><span>60 min</span><span>36 €</span></a></li>
+        <li><a href="#cita" data-servicio="color"><span>Color de raíz</span><span>90 min</span><span>45 €</span></a></li>
+        <li><a href="#cita" data-servicio="mechas"><span>Mechas</span><span>150 min</span><span>85 €</span></a></li>
+        <li><a href="#cita" data-servicio="mascarilla"><span>Mascarilla y secado</span><span>30 min</span><span>20 €</span></a></li>
+      </ul>
+    </div>
+    <div class="horario" id="horario">
+      <h2>Horario</h2>
+      <p class="nota">Horario de ejemplo.</p>
+      <dl>
+        <div><dt>Martes a viernes</dt><dd>10:00 a 19:00</dd></div>
+        <div><dt>Sábado</dt><dd>10:00 a 14:00</dd></div>
+        <div><dt>Domingo y lunes</dt><dd>Cerrado</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="viaje" id="productos" aria-labelledby="titulo-productos">
+    <h2 class="oculto" id="titulo-productos">Los tres productos</h2>
+    <button class="boton boton-noche" type="button" id="ver-movimiento" hidden>Ver con animación</button>
+    <div class="escena">
+      <svg class="mechon" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+      <article class="producto" data-producto="raiz">
+        <div class="letra letra-raiz" aria-hidden="true"></div>
+        <div class="envase" data-giro="raiz">
+          <img src="giros/raiz/00.webp?v=2" width="720" height="900" loading="lazy" alt="Botella verde con tapón marfil: champú Raíz">
+          <canvas width="720" height="900" aria-hidden="true"></canvas>
+        </div>
+        <div class="producto-texto">
+          <h3>Raíz, el champú</h3>
+          <p>Para limpiar donde nace el pelo. Masajea, espera un minuto y aclara.</p>
+        </div>
+      </article>
+
+      <article class="producto" data-producto="medios">
+        <div class="letra letra-medios" aria-hidden="true"></div>
+        <div class="envase" data-giro="medios">
+          <img src="giros/medios/00.webp?v=2" width="720" height="900" loading="lazy" alt="Tarro coral con tapa marfil: mascarilla Medios">
+          <canvas width="720" height="900" aria-hidden="true"></canvas>
+        </div>
+        <div class="producto-texto">
+          <h3>Medios, la mascarilla</h3>
+          <p>Para el tramo que más se enreda. Después del champú, de media melena hacia abajo.</p>
+        </div>
+      </article>
+
+      <article class="producto" data-producto="puntas">
+        <div class="letra letra-puntas" aria-hidden="true"></div>
+        <div class="envase" data-giro="puntas">
+          <img src="giros/puntas/00.webp?v=2" width="720" height="900" loading="lazy" alt="Frasco dorado con cuentagotas: aceite Puntas">
+          <canvas width="720" height="900" aria-hidden="true"></canvas>
+        </div>
+        <div class="producto-texto">
+          <h3>Puntas, el aceite</h3>
+          <p>Para rematar el peinado. Unas gotas, con el pelo seco y solo al final.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mano" aria-labelledby="titulo-mano">
+    <div class="mano-texto">
+      <h2 id="titulo-mano">Míralos por detrás</h2>
+      <p>Arrastra el envase para girarlo.</p>
+      <div class="selector" role="group" aria-label="Elegir producto">
+        <button type="button" data-ver="raiz" aria-pressed="true"><i class="color-raiz"></i>Raíz</button>
+        <button type="button" data-ver="medios" aria-pressed="false"><i class="color-medios"></i>Medios</button>
+        <button type="button" data-ver="puntas" aria-pressed="false"><i class="color-puntas"></i>Puntas</button>
+      </div>
+    </div>
+    <div class="mano-envase">
+      <div class="envase" id="envase-mano" data-giro="raiz">
+        <img src="giros/raiz/00.webp?v=2" width="720" height="900" loading="lazy" alt="Champú Raíz" draggable="false">
+        <canvas width="720" height="900" aria-hidden="true"></canvas>
+      </div>
+      <label class="deslizador"><span class="oculto">Girar el envase</span>
+        <input type="range" id="giro-mano" min="0" max="47" value="0" autocomplete="off"></label>
+    </div>
+  </section>
+
+  <section class="cita" id="cita" aria-labelledby="titulo-cita">
+    <div class="cita-cabeza">
+      <h2 id="titulo-cita">Pide tu cita</h2>
+      <p class="demo"><strong>Esto es una demostración.</strong> La agenda funciona, pero no reserva nada: lo que escribas no se envía ni se guarda.</p>
+    </div>
+
+    <form id="agenda" novalidate autocomplete="off">
+      <fieldset>
+        <legend>Servicio</legend>
+        <div class="opciones opciones-servicio" id="op-servicio"></div>
+        <p class="error" id="error-servicio" role="alert"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Día</legend>
+        <div class="opciones opciones-dia" id="op-dia"></div>
+        <p class="error" id="error-dia" role="alert"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Hora</legend>
+        <p class="nota" id="hora-ayuda">Elige antes el servicio y el día.</p>
+        <div class="opciones opciones-hora" id="op-hora"></div>
+        <p class="error" id="error-hora" role="alert"></p>
+      </fieldset>
+      <fieldset class="datos">
+        <legend>Tus datos</legend>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" maxlength="60" autocomplete="off" aria-describedby="error-nombre">
+          <p class="error" id="error-nombre" role="alert"></p>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" type="tel" inputmode="tel" maxlength="20" autocomplete="off" aria-describedby="error-telefono">
+          <p class="error" id="error-telefono" role="alert"></p>
+        </div>
+      </fieldset>
+      <div class="envio">
+        <p class="resumen" id="resumen" aria-live="polite">Aún no has elegido nada.</p>
+        <button class="boton boton-noche" type="submit" id="confirmar" disabled>Confirmar cita de prueba</button>
+        <p class="nota">Demostración: no se envía ni se guarda ningún dato. Puedes usar un nombre y un teléfono inventados.</p>
+        <noscript><p class="nota">Para probar la agenda hay que activar JavaScript en el navegador.</p></noscript>
+      </div>
+    </form>
+
+    <div class="confirmacion" id="confirmacion" hidden>
+      <h3 tabindex="-1" id="titulo-confirmacion">Así se vería tu cita confirmada</h3>
+      <dl id="detalle"></dl>
+      <p class="demo"><strong>No hay ninguna cita reservada.</strong> Es una prueba y tus datos no han salido de esta pantalla.</p>
+      <div class="confirmacion-botones">
+        <button class="boton boton-noche" type="button" id="cambiar">Cambiar algo</button>
+        <button class="enlace" type="button" id="borrar">Borrar y empezar de nuevo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="letra letra-remolino" aria-hidden="true"></div>
+  <div class="pie-texto">
+    <p>Web de muestra por Firma Studio</p>
+    <p>Concepto no oficial. El negocio, los productos, los servicios, los precios y el horario son inventados. Esta página no guarda datos ni usa cookies.</p>
+  </div>
+</footer>
+
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/giros.js" defer></script>
+<script src="js/agenda.js" defer></script>
+</body>
+</html>
