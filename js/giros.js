@@ -5,7 +5,7 @@
   const N = 96;          // fotogramas
   const VUELTA = 48;     // unidades de posición por vuelta
   const F = N / VUELTA;
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  const quieto = { matches: false, addEventListener() {} }; // las animaciones van siempre
   const ahorro = !!(navigator.connection && navigator.connection.saveData);
   const juegos = {};
 
